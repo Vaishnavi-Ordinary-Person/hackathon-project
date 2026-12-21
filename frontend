@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Cloud</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    overflow: hidden;
+    font-family: 'Fredoka', system-ui, sans-serif;
+    color: #6b4a63;
+    background: linear-gradient(160deg, #ffe4ef, #fff7e8 50%, #e3f3ff);
+  }
+  main {
+    width: min(100%, 380px);
+    text-align: center;
+    padding: 36px 24px;
+    background: #ffffffd9;
+    border-radius: 32px;
+    box-shadow: 0 20px 50px #e9a8c355;
+  }
+  .cloud { width: 190px; cursor: pointer; animation: float 3s ease-in-out infinite; }
+  .eye { transform-box: fill-box; transform-origin: center; animation: blink 4s infinite; }
+  h1 { font-size: 1.8rem; margin: 12px 0 6px; }
+  p { min-height: 3em; line-height: 1.5; }
+  button {
+    font: 600 1rem 'Fredoka', system-ui, sans-serif;
+    color: #fff;
+    background: #ff8fb8;
+    border: 0;
+    border-radius: 999px;
+    padding: 12px 26px;
+    margin-top: 10px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #e96f9b;
+  }
+  button:active { transform: translateY(4px); box-shadow: 0 1px 0 #e96f9b; }
+  .pop { position: fixed; pointer-events: none; font-size: 1.6rem; animation: rise 1.4s ease-out forwards; }
+  @keyframes float { 50% { transform: translateY(-12px); } }
+  @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+  @keyframes rise { to { transform: translateY(-140px) rotate(25deg); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .cloud, .eye { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+  <svg class="cloud" viewBox="0 0 200 140" role="img" aria-label="A smiling cloud">
+    <g fill="#d6ecff">
+      <circle cx="60" cy="85" r="38"/>
+      <circle cx="100" cy="62" r="48"/>
+      <circle cx="145" cy="85" r="36"/>
+      <rect x="55" y="80" width="95" height="43" rx="20"/>
+    </g>
+    <circle class="eye" cx="82" cy="78" r="6" fill="#6b4a63"/>
+    <circle class="eye" cx="122" cy="78" r="6" fill="#6b4a63"/>
+    <path d="M90 92 Q102 106 114 92" fill="none" stroke="#6b4a63" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="66" cy="94" rx="10" ry="6" fill="#ffb3cd"/>
+    <ellipse cx="138" cy="94" rx="10" ry="6" fill="#ffb3cd"/>
+  </svg>
+  <h1>hi there, cutie!</h1>
+  <p id="msg">tap the button for a tiny dose of sunshine ✨</p>
+  <button id="btn">cheer me up 🌷</button>
+</main>
+<script>
+  const notes = [
+    "you're doing better than you think 🌸",
+    "small steps still count 🐢",
+    "go drink some water, sunshine 💧",
+    "your future self says thank you 💌",
+    "it's okay to take a little break 🧸",
+    "something nice is on its way 🍓"
+  ];
+  const icons = ["💖", "🌸", "✨", "🍓", "🎀", "⭐"];
+  const msg = document.getElementById("msg");
+  let i = 0;
+
+  function celebrate() {
+    msg.textContent = notes[i++ % notes.length];
+    for (let n = 0; n < 10; n++) {
+      const s = document.createElement("span");
+      s.className = "pop";
+      s.textContent = icons[Math.floor(Math.random() * icons.length)];
+      s.style.left = Math.random() * 90 + "vw";
+      s.style.top = 40 + Math.random() * 50 + "vh";
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 1400);
+    }
+  }
+  document.getElementById("btn").addEventListener("click", celebrate);
+  document.querySelector(".cloud").addEventListener("click", celebrate);
+</script>
+</body>
+</html>
